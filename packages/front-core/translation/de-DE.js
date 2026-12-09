@@ -2391,7 +2391,8 @@ export default {
     ShowDetails: 'Details anzeigen',
     HideDetails: 'Details ausblenden',
     Hint: 'Übertragen Sie die Schlüssel in diese Umgebung (Import auf der Seite „Mehrsprachigkeit“) und wiederholen Sie den Import.',
-    ImportAnyway: 'Trotzdem importieren',
+    IgnoreMissingKeys: 'Fehlende Schlüssel ignorieren',
+    Import: 'Importieren',
   },
   WorkflowListAdminPage: {
     IgnoreErrorsAsk: 'Ohne Validierung importieren',

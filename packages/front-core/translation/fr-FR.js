@@ -2081,7 +2081,8 @@ export default {
     ShowDetails: 'Afficher les détails',
     HideDetails: 'Masquer les détails',
     Hint: "Transférez les clés vers cet environnement (import sur la page « Multilinguisme ») et relancez l'import.",
-    ImportAnyway: 'Importer quand même',
+    IgnoreMissingKeys: 'Ignorer les clés manquantes',
+    Import: 'Importer',
   },
   WorkflowListAdminPage: {
     IgnoreErrorsAsk: 'Importer sans validation',

@@ -1760,7 +1760,8 @@ export default {
     ShowDetails: 'Show details',
     HideDetails: 'Hide details',
     Hint: 'Transfer the keys to this environment (import on the "Multilingualism" page) and repeat the import.',
-    ImportAnyway: 'Import anyway',
+    IgnoreMissingKeys: 'Ignore missing keys',
+    Import: 'Import',
   },
   WorkflowListAdminPage: {
     IgnoreErrorsAsk: 'Import without validation',

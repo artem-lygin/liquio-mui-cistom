@@ -8,7 +8,8 @@ import {
   DialogContent,
   DialogContentText,
   DialogTitle,
-  IconButton
+  IconButton,
+  Box
 } from '@mui/material';
 import CloseIcon from '@mui/icons-material/Close';
 import withStyles from '@mui/styles/withStyles';
@@ -74,7 +75,8 @@ const ConfirmDialog = ({
   children,
   disabled,
   acceptButtonDisabled,
-  hideClose
+  hideClose,
+  actionsStart
 }) => {
   const hasCloseHandler = typeof handleClose === 'function';
   const descriptionContent = React.isValidElement(description) ? (
@@ -120,6 +122,7 @@ const ConfirmDialog = ({
         </DialogContentText>
       </DialogContent>
       <DialogActions>
+        {actionsStart ? <Box sx={{ mr: 'auto' }}>{actionsStart}</Box> : null}
         {hasCloseHandler ? (
           <Button
             onClick={handleClose}
@@ -167,7 +170,9 @@ ConfirmDialog.propTypes = {
   loading: PropTypes.bool,
   darkTheme: PropTypes.bool,
   disabled: PropTypes.bool,
-  acceptButtonDisabled: PropTypes.bool
+  acceptButtonDisabled: PropTypes.bool,
+  // Rendered at the left end of the action bar, e.g. a confirmation toggle.
+  actionsStart: PropTypes.node
 };
 ConfirmDialog.defaultProps = {
   handleClose: undefined,
@@ -177,7 +182,8 @@ ConfirmDialog.defaultProps = {
   loading: false,
   darkTheme: false,
   disabled: false,
-  acceptButtonDisabled: false
+  acceptButtonDisabled: false,
+  actionsStart: null
 };
 
 const translated = translate('Elements')(ConfirmDialog);

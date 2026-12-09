@@ -494,7 +494,7 @@ class ImportWorkflow extends React.Component {
           open={!!missingKeyErrors}
           errors={missingKeyErrors || []}
           onClose={this.closeMissingKeysDialog}
-          onImportAnyway={this.closeMissingKeysDialog}
+          onImport={this.closeMissingKeysDialog}
         />
       </>
     );

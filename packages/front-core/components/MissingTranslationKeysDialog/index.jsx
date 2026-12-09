@@ -1,7 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { translate } from 'react-translate';
-import { Box, Button, Collapse, Typography } from '@mui/material';
+import { Box, Button, Collapse, FormControlLabel, Switch, Typography } from '@mui/material';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import ConfirmDialog from 'components/ConfirmDialog';
 
@@ -25,111 +25,131 @@ export const groupByKey = (errors = []) => {
   return Array.from(groups, ([key, locations]) => ({ key, locations }));
 };
 
-const MissingTranslationKeysDialog = ({ t, open, errors, onClose, onImportAnyway }) => {
+const MissingTranslationKeysDialog = ({ t, open, errors, onClose, onImport }) => {
   const [expanded, setExpanded] = React.useState(false);
+  const [ignoreMissing, setIgnoreMissing] = React.useState(false);
   const keys = React.useMemo(() => groupByKey(errors), [errors]);
 
-  // Every time the dialog reopens, start collapsed again.
+  // Every time the dialog reopens, start collapsed and with the toggle off again.
   React.useEffect(() => {
-    if (open) setExpanded(false);
+    if (open) {
+      setExpanded(false);
+      setIgnoreMissing(false);
+    }
   }, [open]);
 
   return (
     <ConfirmDialog
       open={open}
       title={t('Title')}
-      description={t('Description')}
       handleClose={onClose}
-      handleConfirm={onImportAnyway}
-      acceptButtonText={t('ImportAnyway')}
+      handleConfirm={onImport}
+      acceptButtonText={t('Import')}
+      acceptButtonDisabled={!ignoreMissing}
+      actionsStart={
+        <FormControlLabel
+          control={
+            <Switch
+              checked={ignoreMissing}
+              onChange={({ target: { checked } }) => setIgnoreMissing(checked)}
+            />
+          }
+          label={t('IgnoreMissingKeys')}
+        />
+      }
     >
-      <Box
-        sx={{
-          my: 2,
-          // Same surface as text fields: a step darker than the dialog itself.
-          bgcolor: 'background.paper',
-          border: 1,
-          borderColor: 'divider',
-          borderRadius: 1
-        }}
-      >
+      {/* Extra inset on top of the theme's 12px DialogContent padding. */}
+      <Box sx={{ p: 3 }}>
+        <Typography>{t('Description')}</Typography>
+
         <Box
           sx={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: 2,
-            pl: 2,
-            pr: 1,
-            py: 1
+            my: 2,
+            // Same surface as text fields: a step darker than the dialog itself.
+            bgcolor: 'background.paper',
+            border: 1,
+            borderColor: 'divider',
+            borderRadius: 1
           }}
         >
-          <Typography variant="subtitle1" component="span" color="text.primary">
-            {t('MissingKeysCount', { n: keys.length })}
-          </Typography>
-          <Button
-            variant="text"
-            color="primary"
-            onClick={() => setExpanded((value) => !value)}
-            aria-expanded={expanded}
-            aria-controls="missing-translation-keys-list"
-            endIcon={
-              <ExpandMoreIcon
-                sx={{
-                  transform: expanded ? 'rotate(180deg)' : 'none',
-                  transition: (theme) => theme.transitions.create('transform')
-                }}
-              />
-            }
-          >
-            {expanded ? t('HideDetails') : t('ShowDetails')}
-          </Button>
-        </Box>
-
-        <Collapse in={expanded} unmountOnExit={true}>
           <Box
-            id="missing-translation-keys-list"
-            component="ul"
             sx={{
-              m: 0,
-              p: 0,
-              listStyle: 'none',
-              maxHeight: 320,
-              overflowY: 'auto',
-              borderTop: 1,
-              borderColor: 'divider'
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: 2,
+              pl: 2,
+              pr: 1,
+              py: 1
             }}
           >
-            {keys.map(({ key, locations }) => (
-              <Box
-                component="li"
-                key={key}
-                sx={{
-                  px: 2,
-                  py: 1,
-                  '& + &': { borderTop: 1, borderColor: 'divider' }
-                }}
-              >
-                <Typography variant="body2" color="text.primary" sx={{ wordBreak: 'break-all' }}>
-                  {key}
-                </Typography>
-                {locations.map((location) => (
-                  <Typography
-                    key={location}
-                    variant="caption"
-                    component="div"
-                    color="text.secondary"
-                  >
-                    {location}
-                  </Typography>
-                ))}
-              </Box>
-            ))}
+            <Typography variant="subtitle1" component="span" color="text.primary">
+              {t('MissingKeysCount', { n: keys.length })}
+            </Typography>
+            <Button
+              variant="text"
+              color="primary"
+              onClick={() => setExpanded((value) => !value)}
+              aria-expanded={expanded}
+              aria-controls="missing-translation-keys-list"
+              endIcon={
+                <ExpandMoreIcon
+                  sx={{
+                    transform: expanded ? 'rotate(180deg)' : 'none',
+                    transition: (theme) => theme.transitions.create('transform')
+                  }}
+                />
+              }
+            >
+              {expanded ? t('HideDetails') : t('ShowDetails')}
+            </Button>
           </Box>
-        </Collapse>
-      </Box>
 
-      <Typography>{t('Hint')}</Typography>
+          <Collapse in={expanded} unmountOnExit={true}>
+            <Box
+              id="missing-translation-keys-list"
+              component="ul"
+              sx={{
+                m: 0,
+                p: 0,
+                listStyle: 'none',
+                maxHeight: 320,
+                overflowY: 'auto',
+                borderTop: 1,
+                borderColor: 'divider'
+              }}
+            >
+              {keys.map(({ key, locations }) => (
+                <Box
+                  component="li"
+                  key={key}
+                  sx={{
+                    px: 2,
+                    py: 1,
+                    '& + &': { borderTop: 1, borderColor: 'divider' }
+                  }}
+                >
+                  <Typography variant="body2" color="text.primary" sx={{ wordBreak: 'break-all' }}>
+                    {key}
+                  </Typography>
+                  {locations.map((location) => (
+                    <Typography
+                      key={location}
+                      variant="caption"
+                      component="div"
+                      color="text.secondary"
+                    >
+                      {location}
+                    </Typography>
+                  ))}
+                </Box>
+              ))}
+            </Box>
+          </Collapse>
+        </Box>
+
+        <Typography>{t('Hint')}</Typography>
+      </Box>
     </ConfirmDialog>
   );
 };
@@ -139,13 +159,13 @@ MissingTranslationKeysDialog.propTypes = {
   open: PropTypes.bool,
   errors: PropTypes.arrayOf(PropTypes.object),
   onClose: PropTypes.func.isRequired,
-  onImportAnyway: PropTypes.func
+  onImport: PropTypes.func
 };
 
 MissingTranslationKeysDialog.defaultProps = {
   open: false,
   errors: [],
-  onImportAnyway: undefined
+  onImport: undefined
 };
 
 export default translate('MissingTranslationKeysDialog')(MissingTranslationKeysDialog);

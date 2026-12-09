@@ -1722,7 +1722,8 @@ export default {
     ShowDetails: 'Details tonen',
     HideDetails: 'Details verbergen',
     Hint: 'Zet de sleutels over naar deze omgeving (import op de pagina "Meertaligheid") en herhaal de import.',
-    ImportAnyway: 'Toch importeren',
+    IgnoreMissingKeys: 'Ontbrekende sleutels negeren',
+    Import: 'Importeren',
   },
   WorkflowListAdminPage: {
     IgnoreErrorsAsk: 'Fouten negeren?',

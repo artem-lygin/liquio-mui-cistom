@@ -1800,7 +1800,8 @@ export default {
     ShowDetails: 'Показати деталі',
     HideDetails: 'Приховати деталі',
     Hint: 'Перенесіть ключі на це середовище (імпорт на сторінці «Багатомовність») і повторіть імпорт.',
-    ImportAnyway: 'Імпортувати все одно',
+    IgnoreMissingKeys: 'Ігнорувати відсутні ключі',
+    Import: 'Імпортувати',
   },
   WorkflowListAdminPage: {
     IgnoreErrorsAsk: 'Імпортувати без валідації',
