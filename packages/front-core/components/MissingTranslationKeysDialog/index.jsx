@@ -115,6 +115,8 @@ const MissingTranslationKeysDialog = ({ t, open, errors, onClose, onImport }) =>
                 listStyle: 'none',
                 maxHeight: 320,
                 overflowY: 'auto',
+                // Native scrollbar follows the theme's mode (dark in admin).
+                colorScheme: (theme) => theme.palette.mode,
                 borderTop: 1,
                 borderColor: 'divider'
               }}
