@@ -46,6 +46,8 @@ const MissingTranslationKeysDialog = ({ t, open, errors, onClose, onImportAnyway
       <Box
         sx={{
           my: 2,
+          // Same surface as text fields: a step darker than the dialog itself.
+          bgcolor: 'background.paper',
           border: 1,
           borderColor: 'divider',
           borderRadius: 1
