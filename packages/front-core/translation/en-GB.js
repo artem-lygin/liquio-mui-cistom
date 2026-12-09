@@ -1752,6 +1752,16 @@ export default {
     Open: 'Open',
     TreeListTitle: 'Choose an item from the list',
   },
+  MissingTranslationKeysDialog: {
+    Title: 'Missing translation keys',
+    Description:
+      'This environment has no translations for keys used in the imported configuration. Users will see the key itself instead of the text.',
+    MissingKeysCount: ['Missing 1 translation key', 'Missing {{n}} translation keys'],
+    ShowDetails: 'Show details',
+    HideDetails: 'Hide details',
+    Hint: 'Transfer the keys to this environment (import on the "Multilingualism" page) and repeat the import.',
+    ImportAnyway: 'Import anyway',
+  },
   WorkflowListAdminPage: {
     IgnoreErrorsAsk: 'Import without validation',
     Tags: 'Tags',

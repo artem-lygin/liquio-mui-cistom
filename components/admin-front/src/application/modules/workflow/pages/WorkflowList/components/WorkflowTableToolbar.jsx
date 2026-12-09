@@ -40,12 +40,36 @@ import emptyWorkflow from 'application/modules/workflow/variables/emptyWorkflow'
 import { addMessage, closeError } from 'actions/error';
 import Message from 'components/Snackbars/Message';
 import ConfirmDialog from 'components/ConfirmDialog';
+import MissingTranslationKeysDialog from 'components/MissingTranslationKeysDialog';
 import StringElement from 'components/JsonSchema/elements/StringElement';
 
 import padWithZeroes from 'helpers/padWithZeroes';
 
 import parseFile from 'helpers/parseFile';
 import { getConfig } from 'core/helpers/configLoader';
+
+// PoC (BL-566): open the dialog with mock import errors via ?poc=missing-keys[&keys=N].
+// This fork's backend doesn't check translation keys, so there's no real import that triggers it.
+const POC_ELEMENTS = [
+  { elementId: 'task-1610335001', elementName: 'Нова задача' },
+  { elementId: 'task-1610335002', elementName: 'Заява на отримання довідки' },
+  { elementId: 'event-1610335003', elementName: 'Повідомлення заявнику' }
+];
+
+const pocMissingKeyErrors = () => {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('poc') !== 'missing-keys') return null;
+  const count = Math.max(1, parseInt(params.get('keys'), 10) || 6);
+  const errors = Array.from({ length: count }, (_, index) => ({
+    type: 'localization-key',
+    key: `LANG_TEST_BL566_MISSING_${index + 1}`,
+    workflowId: 161033,
+    ...POC_ELEMENTS[index % POC_ELEMENTS.length]
+  }));
+  // One key used in two elements, to show how a shared key reads.
+  errors.push({ ...errors[0], ...POC_ELEMENTS[2] });
+  return errors;
+};
 
 const styles = (theme) => ({
   formControl: {
@@ -76,8 +100,11 @@ class ImportWorkflow extends React.Component {
     customer: null,
     exporting: false,
     ignoreErrors: false,
-    ignoreErrorsDialog: false
+    ignoreErrorsDialog: false,
+    missingKeyErrors: pocMissingKeyErrors()
   };
+
+  closeMissingKeysDialog = () => this.setState({ missingKeyErrors: null });
 
   handleOpenConfirmDialog = () =>
     this.setState({ openConfirmDialog: true, ignoreErrorsDialog: null });
@@ -278,7 +305,8 @@ class ImportWorkflow extends React.Component {
       trigered,
       filesInfo,
       ignoreErrorsDialog,
-      ignoreErrors
+      ignoreErrors,
+      missingKeyErrors
     } = this.state;
     const { t, classes, readOnly, selectedRowsData } = this.props;
 
@@ -455,6 +483,12 @@ class ImportWorkflow extends React.Component {
             />
           </FormGroup>
         </ConfirmDialog>
+        <MissingTranslationKeysDialog
+          open={!!missingKeyErrors}
+          errors={missingKeyErrors || []}
+          onClose={this.closeMissingKeysDialog}
+          onImportAnyway={this.closeMissingKeysDialog}
+        />
       </>
     );
   }

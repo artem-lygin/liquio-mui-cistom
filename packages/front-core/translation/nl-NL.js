@@ -1714,6 +1714,16 @@ export default {
     Open: 'Openen',
     TreeListTitle: 'Kies een item uit de lijst'
   },
+  MissingTranslationKeysDialog: {
+    Title: 'Ontbrekende vertaalsleutels',
+    Description:
+      'Deze omgeving heeft geen vertalingen voor sleutels die in de geïmporteerde configuratie worden gebruikt. Gebruikers zien de sleutel in plaats van de tekst.',
+    MissingKeysCount: ['1 vertaalsleutel ontbreekt', '{{n}} vertaalsleutels ontbreken'],
+    ShowDetails: 'Details tonen',
+    HideDetails: 'Details verbergen',
+    Hint: 'Zet de sleutels over naar deze omgeving (import op de pagina "Meertaligheid") en herhaal de import.',
+    ImportAnyway: 'Toch importeren',
+  },
   WorkflowListAdminPage: {
     IgnoreErrorsAsk: 'Fouten negeren?',
     Tags: 'Tags',

@@ -2073,6 +2073,16 @@ export default {
     OpenTreeList: 'Ouvrir {{fieldName}}',
     TreeListTitle: 'Sélectionner un élément dans la liste',
   },
+  MissingTranslationKeysDialog: {
+    Title: 'Clés de traduction manquantes',
+    Description:
+      "Cet environnement n'a pas de traductions pour des clés utilisées dans la configuration importée. Les utilisateurs verront la clé au lieu du texte.",
+    MissingKeysCount: ['1 clé de traduction manquante', '{{n}} clés de traduction manquantes'],
+    ShowDetails: 'Afficher les détails',
+    HideDetails: 'Masquer les détails',
+    Hint: "Transférez les clés vers cet environnement (import sur la page « Multilinguisme ») et relancez l'import.",
+    ImportAnyway: 'Importer quand même',
+  },
   WorkflowListAdminPage: {
     IgnoreErrorsAsk: 'Importer sans validation',
     AdminWorkflowList: 'BPMN et formulaires',

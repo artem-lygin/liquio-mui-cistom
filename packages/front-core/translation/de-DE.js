@@ -2383,6 +2383,16 @@ export default {
     Clear: 'Löschen',
     TreeListTitle: 'Wählen Sie ein Element aus der Liste'
   },
+  MissingTranslationKeysDialog: {
+    Title: 'Fehlende Übersetzungsschlüssel',
+    Description:
+      'In dieser Umgebung fehlen Übersetzungen für Schlüssel, die in der importierten Konfiguration verwendet werden. Benutzer sehen den Schlüssel statt des Textes.',
+    MissingKeysCount: ['1 Übersetzungsschlüssel fehlt', '{{n}} Übersetzungsschlüssel fehlen'],
+    ShowDetails: 'Details anzeigen',
+    HideDetails: 'Details ausblenden',
+    Hint: 'Übertragen Sie die Schlüssel in diese Umgebung (Import auf der Seite „Mehrsprachigkeit“) und wiederholen Sie den Import.',
+    ImportAnyway: 'Trotzdem importieren',
+  },
   WorkflowListAdminPage: {
     IgnoreErrorsAsk: 'Ohne Validierung importieren',
     AdminWorkflowList: 'BPMN und Formulare',
