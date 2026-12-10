@@ -22,6 +22,10 @@ import ConfirmDialog from 'components/ConfirmDialog';
 // still darker than the dialog. Opaque, because the sticky table header reuses it and a
 // translucent fill would let scrolled rows show through.
 const CARD_LIGHTEN = 0.04;
+
+// Left inset shared by the "Missing N translation keys" row and the Key column, so the
+// summary text and the keys start on one line (spacing units).
+const CARD_INSET = 3;
 const cardSurface = (theme) => lighten(theme.palette.background.paper, CARD_LIGHTEN);
 
 // Lets a long key wrap only after an underscore: <wbr> adds a break opportunity without
@@ -111,7 +115,7 @@ const MissingTranslationKeysDialog = ({ t, open, errors, onClose, onImport }) =>
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: 2,
-              pl: 2,
+              pl: CARD_INSET,
               pr: 1,
               py: 1
             }}
@@ -161,7 +165,7 @@ const MissingTranslationKeysDialog = ({ t, open, errors, onClose, onImport }) =>
               >
                 <TableHead>
                   <TableRow>
-                    <TableCell>{t('KeyColumn')}</TableCell>
+                    <TableCell sx={{ pl: CARD_INSET }}>{t('KeyColumn')}</TableCell>
                     <TableCell>{t('ElementColumn')}</TableCell>
                   </TableRow>
                 </TableHead>
@@ -180,6 +184,7 @@ const MissingTranslationKeysDialog = ({ t, open, errors, onClose, onImport }) =>
                             rowSpan={locations.length}
                             sx={{
                               verticalAlign: 'top',
+                              pl: CARD_INSET,
                               // Breaks only at underscores (see breakAtUnderscores); a single segment
                               // too long for the column still wraps rather than overflowing.
                               overflowWrap: 'break-word',
