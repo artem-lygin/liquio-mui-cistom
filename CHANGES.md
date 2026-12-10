@@ -105,6 +105,14 @@ uses `packages/front-core/theme.js`, which has only one change so far (see Typog
   also stored as unitless px numbers rather than `rem`, now consistent).
   `body1`/`body2`/`subtitle1`/`subtitle2`/`overline`/`caption` already matched the target
   scale, so left untouched. _(2026-08-22)_
+- **New `typography.fontFamilyMonospace` token** (admin only, custom key — not an MUI
+  variant): `ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace`, system
+  fonts only so nothing extra is loaded. First reader: the Key column of the BL-566
+  missing-translation-keys dialog (PoC branch `poc/missing-translation-keys`), read live as
+  `theme.typography.fontFamilyMonospace` with a plain `monospace` fallback for cabinet, whose
+  theme has no such key. The Style Guide still hardcodes `'monospace'` /
+  `'ui-monospace, Menlo, monospace'` in several components — candidates to switch to this
+  token. _(2026-12-10)_
 
 - **Unified Button font-size across all three sizes (`small`/`medium`/`large`).** MUI's own
   `Button.js` hardcodes a different `pxToRem()` fontSize per size by default (13px/15px for
