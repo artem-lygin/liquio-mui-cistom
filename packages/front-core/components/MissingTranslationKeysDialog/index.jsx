@@ -14,8 +14,15 @@ import {
   TableRow,
   Typography
 } from '@mui/material';
+import { lighten } from '@mui/material/styles';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import ConfirmDialog from 'components/ConfirmDialog';
+
+// The card's fill: a touch lighter than palette.background.paper (the text-field surface),
+// still darker than the dialog. Opaque, because the sticky table header reuses it and a
+// translucent fill would let scrolled rows show through.
+const CARD_LIGHTEN = 0.04;
+const cardSurface = (theme) => lighten(theme.palette.background.paper, CARD_LIGHTEN);
 
 // BL-566: import errors of type 'localization-key'.
 // Process:          { type, key, workflowId, elementId, elementName }
@@ -75,8 +82,7 @@ const MissingTranslationKeysDialog = ({ t, open, errors, onClose, onImport }) =>
         <Box
           sx={{
             my: 2,
-            // Same surface as text fields: a step darker than the dialog itself.
-            bgcolor: 'background.paper',
+            bgcolor: cardSurface,
             border: 1,
             borderColor: 'divider',
             borderRadius: 1
@@ -131,7 +137,7 @@ const MissingTranslationKeysDialog = ({ t, open, errors, onClose, onImport }) =>
                 stickyHeader={true}
                 sx={{
                   // Sticky header cells default to background.default; match the card instead.
-                  '& .MuiTableCell-stickyHeader': { bgcolor: 'background.paper' },
+                  '& .MuiTableCell-stickyHeader': { bgcolor: cardSurface },
                   // The card's own border closes the table, so its last row drops its line.
                   '& .last-group > .MuiTableCell-root': { borderBottom: 0 }
                 }}
