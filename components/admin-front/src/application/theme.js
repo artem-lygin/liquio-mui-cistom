@@ -1006,6 +1006,9 @@ const baseTheme = {
   ],
   typography: {
     fontFamily: '"Inter", "Helvetica", "Arial", sans-serif',
+    // Custom key (not an MUI variant): the monospace stack for code-like values such as
+    // translation keys and IDs. System fonts only, so no extra web font to load.
+    fontFamilyMonospace: 'ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace',
     fontSize: 14,
     // Deliberate design decision (not MUI's default of 16): the real DOM root font-size is
     // set to match via `html { font-size: 14px }` in public/css/style.css (a plain CSS file

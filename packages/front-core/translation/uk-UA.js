@@ -1800,7 +1800,6 @@ export default {
     ShowDetails: 'Показати деталі',
     KeyColumn: 'Ключ',
     ElementColumn: 'Елемент',
-    NameColumn: 'Назва',
     HideDetails: 'Приховати деталі',
     Hint: 'Перенесіть ключі на це середовище (імпорт на сторінці «Багатомовність») і повторіть імпорт.',
     IgnoreMissingKeys: 'Ігнорувати відсутні ключі',

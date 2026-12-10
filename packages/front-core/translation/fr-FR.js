@@ -2081,7 +2081,6 @@ export default {
     ShowDetails: 'Afficher les détails',
     KeyColumn: 'Clé',
     ElementColumn: 'Élément',
-    NameColumn: 'Nom',
     HideDetails: 'Masquer les détails',
     Hint: "Transférez les clés vers cet environnement (import sur la page « Multilinguisme ») et relancez l'import.",
     IgnoreMissingKeys: 'Ignorer les clés manquantes',

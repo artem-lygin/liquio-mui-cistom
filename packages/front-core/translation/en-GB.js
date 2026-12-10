@@ -1760,7 +1760,6 @@ export default {
     ShowDetails: 'Show details',
     KeyColumn: 'Key',
     ElementColumn: 'Element',
-    NameColumn: 'Name',
     HideDetails: 'Hide details',
     Hint: 'Transfer the keys to this environment (import on the "Multilingualism" page) and repeat the import.',
     IgnoreMissingKeys: 'Ignore missing keys',

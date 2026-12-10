@@ -1722,7 +1722,6 @@ export default {
     ShowDetails: 'Details tonen',
     KeyColumn: 'Sleutel',
     ElementColumn: 'Element',
-    NameColumn: 'Naam',
     HideDetails: 'Details verbergen',
     Hint: 'Zet de sleutels over naar deze omgeving (import op de pagina "Meertaligheid") en herhaal de import.',
     IgnoreMissingKeys: 'Ontbrekende sleutels negeren',

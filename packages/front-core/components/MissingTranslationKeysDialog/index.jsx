@@ -140,7 +140,6 @@ const MissingTranslationKeysDialog = ({ t, open, errors, onClose, onImport }) =>
                   <TableRow>
                     <TableCell>{t('KeyColumn')}</TableCell>
                     <TableCell>{t('ElementColumn')}</TableCell>
-                    <TableCell>{t('NameColumn')}</TableCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
@@ -159,16 +158,24 @@ const MissingTranslationKeysDialog = ({ t, open, errors, onClose, onImport }) =>
                             sx={{
                               verticalAlign: 'top',
                               wordBreak: 'break-all',
+                              // Admin's theme token; cabinet's theme has none, so plain monospace.
+                              fontFamily: (theme) =>
+                                theme.typography.fontFamilyMonospace || 'monospace',
                               ...(lastGroup ? { borderBottom: 0 } : {})
                             }}
                           >
                             {key}
                           </TableCell>
                         ) : null}
-                        <TableCell sx={{ color: 'text.secondary', whiteSpace: 'nowrap' }}>
-                          {location.id}
+                        <TableCell>
+                          {/* Readable name first; the element ID (or route) muted underneath. */}
+                          {location.name ? <div>{location.name}</div> : null}
+                          {location.id ? (
+                            <Typography variant="caption" component="div" color="text.secondary">
+                              {location.id}
+                            </Typography>
+                          ) : null}
                         </TableCell>
-                        <TableCell>{location.name}</TableCell>
                       </TableRow>
                     ));
                   })}
