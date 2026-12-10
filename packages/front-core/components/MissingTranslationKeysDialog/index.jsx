@@ -1,28 +1,38 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { translate } from 'react-translate';
-import { Box, Button, Collapse, FormControlLabel, Switch, Typography } from '@mui/material';
+import {
+  Box,
+  Button,
+  Collapse,
+  FormControlLabel,
+  Switch,
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableRow,
+  Typography
+} from '@mui/material';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import ConfirmDialog from 'components/ConfirmDialog';
 
 // BL-566: import errors of type 'localization-key'.
 // Process:          { type, key, workflowId, elementId, elementName }
 // Custom interface: { type, key, route, name }
-const locationLabel = ({ elementId, elementName, route, name }) => {
-  const id = elementId || route;
-  const label = elementName || name;
-  return [id, label ? `«${label}»` : null].filter(Boolean).join(' ');
-};
-
-// One row per key; a key used by several elements lists every place it's used.
+// One group per key; a key used by several elements lists every place it's used.
 export const groupByKey = (errors = []) => {
   const groups = new Map();
-  errors.forEach((error) => {
-    if (!groups.has(error.key)) groups.set(error.key, []);
-    const location = locationLabel(error);
-    if (location) groups.get(error.key).push(location);
+  errors.forEach(({ key, elementId, elementName, route, name }) => {
+    if (!groups.has(key)) groups.set(key, []);
+    const location = { id: elementId || route || '', name: elementName || name || '' };
+    if (location.id || location.name) groups.get(key).push(location);
   });
-  return Array.from(groups, ([key, locations]) => ({ key, locations }));
+  return Array.from(groups, ([key, locations]) => ({
+    key,
+    // A key with no known location still gets one (empty) row.
+    locations: locations.length ? locations : [{ id: '', name: '' }]
+  }));
 };
 
 const MissingTranslationKeysDialog = ({ t, open, errors, onClose, onImport }) => {
@@ -108,11 +118,7 @@ const MissingTranslationKeysDialog = ({ t, open, errors, onClose, onImport }) =>
           <Collapse in={expanded} unmountOnExit={true}>
             <Box
               id="missing-translation-keys-list"
-              component="ul"
               sx={{
-                m: 0,
-                p: 0,
-                listStyle: 'none',
                 maxHeight: 320,
                 overflowY: 'auto',
                 // Native scrollbar follows the theme's mode (dark in admin).
@@ -121,31 +127,53 @@ const MissingTranslationKeysDialog = ({ t, open, errors, onClose, onImport }) =>
                 borderColor: 'divider'
               }}
             >
-              {keys.map(({ key, locations }) => (
-                <Box
-                  component="li"
-                  key={key}
-                  sx={{
-                    px: 2,
-                    py: 1,
-                    '& + &': { borderTop: 1, borderColor: 'divider' }
-                  }}
-                >
-                  <Typography variant="body2" color="text.primary" sx={{ wordBreak: 'break-all' }}>
-                    {key}
-                  </Typography>
-                  {locations.map((location) => (
-                    <Typography
-                      key={location}
-                      variant="caption"
-                      component="div"
-                      color="text.secondary"
-                    >
-                      {location}
-                    </Typography>
-                  ))}
-                </Box>
-              ))}
+              <Table
+                stickyHeader={true}
+                sx={{
+                  // Sticky header cells default to background.default; match the card instead.
+                  '& .MuiTableCell-stickyHeader': { bgcolor: 'background.paper' },
+                  // The card's own border closes the table, so its last row drops its line.
+                  '& .last-group > .MuiTableCell-root': { borderBottom: 0 }
+                }}
+              >
+                <TableHead>
+                  <TableRow>
+                    <TableCell>{t('KeyColumn')}</TableCell>
+                    <TableCell>{t('ElementColumn')}</TableCell>
+                    <TableCell>{t('NameColumn')}</TableCell>
+                  </TableRow>
+                </TableHead>
+                <TableBody>
+                  {keys.map(({ key, locations }, groupIndex) => {
+                    const lastGroup = groupIndex === keys.length - 1;
+                    return locations.map((location, index) => (
+                      <TableRow
+                        key={`${key}-${location.id}-${index}`}
+                        className={
+                          lastGroup && index === locations.length - 1 ? 'last-group' : undefined
+                        }
+                      >
+                        {index === 0 ? (
+                          <TableCell
+                            rowSpan={locations.length}
+                            sx={{
+                              verticalAlign: 'top',
+                              wordBreak: 'break-all',
+                              ...(lastGroup ? { borderBottom: 0 } : {})
+                            }}
+                          >
+                            {key}
+                          </TableCell>
+                        ) : null}
+                        <TableCell sx={{ color: 'text.secondary', whiteSpace: 'nowrap' }}>
+                          {location.id}
+                        </TableCell>
+                        <TableCell>{location.name}</TableCell>
+                      </TableRow>
+                    ));
+                  })}
+                </TableBody>
+              </Table>
             </Box>
           </Collapse>
         </Box>
