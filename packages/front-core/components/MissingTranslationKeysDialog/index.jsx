@@ -24,6 +24,20 @@ import ConfirmDialog from 'components/ConfirmDialog';
 const CARD_LIGHTEN = 0.04;
 const cardSurface = (theme) => lighten(theme.palette.background.paper, CARD_LIGHTEN);
 
+// Lets a long key wrap only after an underscore: <wbr> adds a break opportunity without
+// changing the text, so copying the key still gives the exact string.
+const breakAtUnderscores = (key) =>
+  key.split('_').map((part, index, parts) => (
+    <React.Fragment key={index}>
+      {part}
+      {index < parts.length - 1 ? (
+        <>
+          _<wbr />
+        </>
+      ) : null}
+    </React.Fragment>
+  ));
+
 // BL-566: import errors of type 'localization-key'.
 // Process:          { type, key, workflowId, elementId, elementName }
 // Custom interface: { type, key, route, name }
@@ -65,6 +79,9 @@ const MissingTranslationKeysDialog = ({ t, open, errors, onClose, onImport }) =>
       acceptButtonDisabled={!ignoreMissing}
       actionsStart={
         <FormControlLabel
+          // MUI pulls the label 11px left to cancel the Switch's own padding; undoing that puts
+          // the switch track in line with the content's inset.
+          sx={{ ml: 0 }}
           control={
             <Switch
               checked={ignoreMissing}
@@ -163,14 +180,16 @@ const MissingTranslationKeysDialog = ({ t, open, errors, onClose, onImport }) =>
                             rowSpan={locations.length}
                             sx={{
                               verticalAlign: 'top',
-                              wordBreak: 'break-all',
+                              // Breaks only at underscores (see breakAtUnderscores); a single segment
+                              // too long for the column still wraps rather than overflowing.
+                              overflowWrap: 'break-word',
                               // Admin's theme token; cabinet's theme has none, so plain monospace.
                               fontFamily: (theme) =>
                                 theme.typography.fontFamilyMonospace || 'monospace',
                               ...(lastGroup ? { borderBottom: 0 } : {})
                             }}
                           >
-                            {key}
+                            {breakAtUnderscores(key)}
                           </TableCell>
                         ) : null}
                         <TableCell>
