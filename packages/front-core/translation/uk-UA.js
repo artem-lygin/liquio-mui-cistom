@@ -63,6 +63,7 @@ export default {
   },
   Navigator: {
     StyleGuide: 'Стиль-гід',
+    PoC: 'PoC',
     StartLearning: 'Розпочати навчання',
     MyCertificates: 'Мої сертифікати',
     SkipToMainContent: 'Перейти до основного вмісту',

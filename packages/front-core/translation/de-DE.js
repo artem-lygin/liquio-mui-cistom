@@ -120,6 +120,7 @@ export default {
   },
   Navigator: {
     StyleGuide: 'Styleguide',
+    PoC: 'PoC',
     StartLearning: 'Lerne los',
     MyCertificates: 'Meine Zertifikate',
     StatisticsPageTitle: 'Statistiken',

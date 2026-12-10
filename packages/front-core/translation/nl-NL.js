@@ -146,6 +146,7 @@ export default {
   },
   Navigator: {
     StyleGuide: 'Stijlgids',
+    PoC: 'PoC',
     StartLearning: 'Start leren',
     MyCertificates: 'Mijn certificaten',
     StatisticsPageTitle: 'Statistieken',

@@ -40,49 +40,12 @@ import emptyWorkflow from 'application/modules/workflow/variables/emptyWorkflow'
 import { addMessage, closeError } from 'actions/error';
 import Message from 'components/Snackbars/Message';
 import ConfirmDialog from 'components/ConfirmDialog';
-import MissingTranslationKeysDialog from 'components/MissingTranslationKeysDialog';
 import StringElement from 'components/JsonSchema/elements/StringElement';
 
 import padWithZeroes from 'helpers/padWithZeroes';
 
 import parseFile from 'helpers/parseFile';
 import { getConfig } from 'core/helpers/configLoader';
-
-// PoC (BL-566): the "PoC" buttons in the toolbar open the dialog with mock import errors.
-// This fork's backend doesn't check translation keys, so there's no real import that triggers it.
-const POC_ELEMENTS = [
-  { elementId: 'task-1610335001', elementName: 'Нова задача' },
-  { elementId: 'task-1610335002', elementName: 'Заява на отримання довідки' },
-  { elementId: 'event-1610335003', elementName: 'Повідомлення заявнику' },
-  {
-    elementId: 'task-1610335004',
-    elementName:
-      'Перевірка поданих документів відповідальною особою структурного підрозділу та формування відповіді заявнику'
-  }
-];
-
-// Long keys to test wrapping, mixed into the first rows so they show in both PoC sizes.
-const POC_LONG_KEYS = [
-  'LANG_WORKFLOW_161033_TASK_1610335002_APPLICATION_FOR_CERTIFICATE_STEP_PERSONAL_DATA_FIELD_REGISTRATION_ADDRESS_HELPER_TEXT',
-  'LANG_CUSTOM_INTERFACE_REGISTRY_OF_ISSUED_PERMITS_TABLE_COLUMN_DATE_OF_LAST_MODIFICATION_BY_RESPONSIBLE_OFFICER_TOOLTIP',
-  'LANG_TEST_BL566_A_KEY_WITHOUT_ANY_NATURAL_BREAK_POINTS_THAT_KEEPS_GOING_AND_GOING_UNTIL_IT_FILLS_SEVERAL_LINES_OF_THE_COLUMN_FOR_SURE'
-];
-
-const pocMissingKeyErrors = (count) => {
-  const errors = Array.from({ length: count }, (_, index) => ({
-    type: 'localization-key',
-    key:
-      index % 2 === 1 && POC_LONG_KEYS[(index - 1) / 2]
-        ? POC_LONG_KEYS[(index - 1) / 2]
-        : `LANG_TEST_BL566_MISSING_${index + 1}`,
-    workflowId: 161033,
-    ...POC_ELEMENTS[index % POC_ELEMENTS.length]
-  }));
-  // Shared keys: a short one and a long one, each used in a second element too.
-  errors.push({ ...errors[0], ...POC_ELEMENTS[2] });
-  errors.push({ ...errors[1], ...POC_ELEMENTS[3] });
-  return errors;
-};
 
 const styles = (theme) => ({
   formControl: {
@@ -113,14 +76,8 @@ class ImportWorkflow extends React.Component {
     customer: null,
     exporting: false,
     ignoreErrors: false,
-    ignoreErrorsDialog: false,
-    missingKeyErrors: null
+    ignoreErrorsDialog: false
   };
-
-  openPocMissingKeys = (count) => () =>
-    this.setState({ missingKeyErrors: pocMissingKeyErrors(count) });
-
-  closeMissingKeysDialog = () => this.setState({ missingKeyErrors: null });
 
   handleOpenConfirmDialog = () =>
     this.setState({ openConfirmDialog: true, ignoreErrorsDialog: null });
@@ -321,8 +278,7 @@ class ImportWorkflow extends React.Component {
       trigered,
       filesInfo,
       ignoreErrorsDialog,
-      ignoreErrors,
-      missingKeyErrors
+      ignoreErrors
     } = this.state;
     const { t, classes, readOnly, selectedRowsData } = this.props;
 
@@ -345,13 +301,6 @@ class ImportWorkflow extends React.Component {
           )}
 
           {this.exportWorkflowButton()}
-
-          <Button variant="outlined" color="primary" onClick={this.openPocMissingKeys(6)}>
-            PoC: 6 missing keys
-          </Button>
-          <Button variant="outlined" color="primary" onClick={this.openPocMissingKeys(25)}>
-            PoC: 25 missing keys
-          </Button>
 
           <Button
             variant="contained"
@@ -506,12 +455,6 @@ class ImportWorkflow extends React.Component {
             />
           </FormGroup>
         </ConfirmDialog>
-        <MissingTranslationKeysDialog
-          open={!!missingKeyErrors}
-          errors={missingKeyErrors || []}
-          onClose={this.closeMissingKeysDialog}
-          onImport={this.closeMissingKeysDialog}
-        />
       </>
     );
   }

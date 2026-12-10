@@ -190,6 +190,7 @@ export default {
   },
   Navigator: {
     StyleGuide: 'Style guide',
+    PoC: 'PoC',
     StatisticsPageTitle: 'Statistics',
     WorkflowDynamicsPageTitle: 'Workflow Dynamics',
     DebugLogs: 'Debug Logs',

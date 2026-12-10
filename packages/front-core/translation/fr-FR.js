@@ -64,6 +64,7 @@ export default {
   },
   Navigator: {
     StyleGuide: 'Guide de style',
+    PoC: 'PoC',
     Elastic: 'Paramètres Elastic',
     StatisticsPageTitle: 'Statistiques des processus',
     DebugLogs: 'Débogage et journalisation',

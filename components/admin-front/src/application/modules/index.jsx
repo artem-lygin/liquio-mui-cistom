@@ -1,5 +1,6 @@
 import profileModule from 'core/modules/profile';
 import styleGuideModule from 'core/modules/styleGuide';
+import pocModule from './poc';
 import homeModule from './home';
 import settingsModule from './settings';
 import getWorkflowModule from './workflow';
@@ -25,6 +26,7 @@ const getModules = () => {
     favorites,
     profileModule,
     styleGuideModule,
+    pocModule,
     settingsModule,
     getWorkflowModule(),
     getUsersModule(),
